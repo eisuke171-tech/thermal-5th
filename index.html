@@ -109,7 +109,9 @@ h2{font-size:24px;font-weight:500;line-height:1.7;letter-spacing:.1em;text-wrap:
 #pMore{padding-top:22px}
 .co{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .co li{background:var(--deep);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
-.co .logo{height:76px;display:flex;align-items:center}
+.co.lead-co{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.co.lead-co li{padding:32px;gap:12px;border-color:var(--ember)}.co.lead-co b{font-size:24px;font-weight:400;letter-spacing:.06em}.co.lead-co p{font-size:16px}.co.lead-co .logo{height:150px}.co.lead-co .logo img{height:150px;max-width:260px}.co.lead-co .ph{width:calc(100% + 64px);margin:-32px -32px 14px}
+.co .ph{display:block;width:calc(100% + 48px);max-width:none;margin:-24px -24px 10px;aspect-ratio:16/9;object-fit:cover}
+.co .logo{height:76px;display:flex;align-items:center}.co .logo[hidden]{display:none}
 .co .logo img{height:76px;max-width:170px;object-fit:contain;object-position:left center}
 .co .logo strong{font:400 22px/1.3 var(--num);letter-spacing:.04em}
 .co b{font-size:16px;font-weight:500;line-height:1.6}
@@ -179,7 +181,7 @@ footer img{height:52px;width:auto}
 <body>
 <header class="bar"><div class="in">
   <a href="#top" aria-label="ページの先頭へ"><img class="logo-w" src="logo-white.png" alt="Thermal Climb Studio Fuji"><img class="logo-c" src="logo-color.png" alt="Thermal Climb Studio Fuji"></a>
-  <nav aria-label="ページ内"><a href="#info">開催概要</a><a href="#flow">当日の流れ</a><a href="#sponsors">協賛企業</a><a href="#members">参加される会社・施設</a><a href="#access">アクセス</a></nav>
+  <nav aria-label="ページ内"><a href="#info">開催概要</a><a href="#flow">当日の流れ</a><a href="#backers" id="navB">スポンサー</a><a href="#sponsors">協賛企業</a><a href="#members">参加される会社・施設</a><a href="#access">アクセス</a></nav>
   <a class="cta" href="#entry">参加を申し込む</a>
 </div></header>
 
@@ -245,6 +247,10 @@ footer img{height:52px;width:auto}
   </div>
 </div></section>
 
+<section id="backers" class="light" hidden><div class="in two">
+  <div><h2>5周年<br>スポンサー</h2><p class="intro">この5周年パーティーを支えてくださるスポンサーのみなさまです。</p></div>
+  <div><ul class="co lead-co" id="bList"></ul><p hidden id="bWait"></p></div>
+</div></section>
 <section id="sponsors" class="light"><div class="in two">
   <div><h2>協賛企業</h2><p class="intro">抽選会の景品などのご協賛を、こちらのみなさまにご相談しています。「確認中」の内容は、変わることがあります。</p><p class="intro">会場には協賛企業のブースをご用意します。パンフレットもお持ち帰りいただけます。</p></div>
   <div><ul class="prize" id="pList"></ul><ul class="co" id="sList"></ul><p class="wait" id="sWait" hidden>協賛企業は、決まり次第ここでご紹介します。</p><p class="small" id="pMore">ほかの協賛企業と景品も、決まったものから順に載せていきます。</p></div>
@@ -317,24 +323,32 @@ const FORM_PAGE="https://docs.google.com/forms/d/e/1FAIpQLSe8BnX5kuzV7ZuimOy7Z6M
 const FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSe8BnX5kuzV7ZuimOy7Z6MTTi8FE9MmqZhAweJ3h7xcUWzNDw/formResponse",fields:{name:"entry.160468913",company:"entry.1633404820",email:"entry.617267413",join:"entry.1132303457",count:"entry.774069168",w2:"entry.747292038",w3:"entry.1399081356",w4:"entry.758819504",w5:"entry.1846793341",food:"entry.1629253123",by:"entry.833003556",help:"entry.1231959323",helpNote:"entry.166094453",memo:"entry.1476712341",show:"entry.296576904"}}; // 受け取り先のGoogleフォーム
 // 協賛企業を足すときは1行ずつ並べる。{name:"会社名", prize:"景品名", n:数, unit:"組"か"枚", kind:"チケットの種類", gift:品物なら1（「プレゼント」と出る）, url:"https://…", logo:"ファイル名", bg:"ロゴの下の色", text:"紹介文"}
 const SPONSORS=[
- {wait:1,name:"Earthing MIYAMA",text:"京都・美山。蔵のサウナが付いた、一棟貸しの宿です。",prize:"宿泊ご招待（6名さままで）",n:1,unit:"組",kind:"ご招待",url:"https://earthing-miyama.jp/",logo:"earthing-miyama.png"},
- {wait:1,name:"千年オリーブテラス",text:"香川・小豆島。海を望む宿と、オリーブのウェルネスガーデンです。",prize:"ペア宿泊ご招待（2名さま）",n:1,unit:"組",kind:"ご招待",url:"https://1000olive-terrace.com/",logo:"sennen-olive.svg"},
- {wait:1,name:"an sauna",text:"熊本・芦北。海辺のコンテナサウナとカフェです。",prize:"2時間体験",n:5,unit:"枚",kind:"体験",url:"https://ansauna.the-panese.jp/",logo:"an-sauna.svg"},
- {wait:1,name:"TENT SAUNA BASE",text:"東京・池袋。完全紹介制の貸切テントサウナを運営しています。",prize:"池袋の完全紹介制 貸切テントサウナ",n:1,unit:"組",kind:"ご招待",url:"https://www.instagram.com/uryu_tentsaunabase/",logo:"tentsauna-base.png"},
- {wait:1,name:"バスリエ株式会社",text:"お風呂グッズの企画・販売と、温浴施設のプロデュースを手がける会社です。",prize:"お風呂グッズセット",n:1,unit:"セット",gift:1,url:"https://www.bathlier.com/",logo:"bathlier.png"},
- {wait:1,name:"御殿場高原ビール",text:"静岡・御殿場。富士山のふもとで、1995年からつくられているクラフトビールです。",prize:"ビールの詰め合わせ",n:1,unit:"セット",gift:1,url:"https://www.gotemba-craftbeer.jp/",logo:"gkb.jpg"},
- {wait:1,name:"SHIGARAKI SAUNA",text:"滋賀・信楽。土のサウナとお茶のサウナがある、一棟貸しの宿です。",prize:"一棟貸し宿泊（6名さままで）",n:1,unit:"組",kind:"ご招待",url:"http://shigaraki37.jp/",logo:"shigaraki.svg"},
- {wait:1,name:"サウナ寸又峡-Trip Train",text:"静岡・川根本町。ヒノキのバレルサウナを貸切で楽しめます。",prize:"貸切バレルサウナ",n:1,unit:"組",kind:"体験",url:"https://saunasumatakyo.jp/",logo:"trip-train.png",bg:"#1B2350"},
- {wait:1,name:"JUURI SAUNA",text:"宮城・女川町の出島。島の間伐材を生かした貸切サウナです。",prize:"貸切サウナ",n:1,unit:"組",kind:"体験",url:"https://tabichat.jp/engine/hotels/juuri_sauna/dayuse"},
- {wait:1,name:"SAUNA NAYA",text:"茨城・古河。お茶農家が監修する、納屋を改装した薪サウナです。",prize:"薪サウナ",n:1,unit:"組",kind:"体験",url:"https://naya-sauna.studio.site/",logo:"naya.svg"},
+ {name:"SAUNA BUG",photo:"ph-bug.jpg",text:"愛知・豊田。大きな薪ストーブの熱と蒸気、サウナ室で氷水を浴びる「BUGクナイプ」を体験できます。男性専用の施設です（レディースデイあり）。",prize:"無料ご招待（ご参加の全員に）",n:"全員",unit:" ",kind:"ご招待",url:"https://sauna-bug.com/"},
+ {name:"花王 めぐりズム",photo:"ph-megrhythm.jpg",text:"花王のブランド。約40℃の蒸気で温める「蒸気めぐるアイマスク」などをつくっています。",prize:"めぐりズム（ご参加の全員に）",n:"全員",unit:" ",gift:1,url:"https://www.kao.co.jp/megrhythm/",logo:"megrhythm.png"},
+ {name:"Earthing MIYAMA",photo:"ph-miyama.jpg",text:"京都・美山。蔵のサウナが付いた、一棟貸しの宿です。",prize:"宿泊ご招待（6名さままで）",n:1,unit:"組",kind:"ご招待",url:"https://earthing-miyama.jp/",logo:"earthing-miyama.png"},
+ {wait:1,name:"千年オリーブテラス",photo:"ph-olive.jpg",text:"香川・小豆島。海を望む宿と、オリーブのウェルネスガーデンです。",prize:"ペア宿泊ご招待（2名さま）",n:1,unit:"組",kind:"ご招待",url:"https://1000olive-terrace.com/",logo:"sennen-olive.svg"},
+ {name:"an sauna",text:"熊本・芦北。海辺のコンテナサウナとカフェです。",prize:"時間無制限チケット（グッズ付き）",n:5,unit:"枚",kind:"体験",url:"https://ansauna.the-panese.jp/",logo:"an-sauna.svg"},
+ {name:"TENT SAUNA BASE",text:"東京・池袋。完全紹介制の貸切テントサウナを運営しています。",prize:"池袋の完全紹介制 貸切テントサウナ",n:1,unit:"組",kind:"ご招待",url:"https://www.instagram.com/uryu_tentsaunabase/",logo:"tentsauna-base.png"},
+ {name:"バスリエ株式会社",photo:"ph-bathlier.jpg",text:"お風呂グッズの企画・販売と、温浴施設のプロデュースを手がける会社です。",prize:"お風呂グッズセット",n:1,unit:"セット",gift:1,url:"https://www.bathlier.com/",logo:"bathlier.png"},
+ {wait:1,name:"御殿場高原ビール",photo:"ph-gkb.jpg",pos:"center 88%",text:"静岡・御殿場。富士山のふもとで、1995年からつくられているクラフトビールです。",prize:"ビールの詰め合わせ",n:1,unit:"セット",gift:1,url:"https://www.gotemba-craftbeer.jp/",logo:"gkb.jpg"},
+ {wait:1,name:"SHIGARAKI SAUNA",photo:"ph-shigaraki.jpg",text:"滋賀・信楽。土のサウナとお茶のサウナがある、一棟貸しの宿です。",prize:"一棟貸し宿泊（6名さままで）",n:1,unit:"組",kind:"ご招待",url:"http://shigaraki37.jp/",logo:"shigaraki.svg"},
+ {name:"サウナ寸又峡-Trip Train",photo:"ph-triptrain.jpg",text:"静岡・川根本町。ヒノキのバレルサウナを貸切で楽しめます。",prize:"貸切バレルサウナ",n:1,unit:"組",kind:"体験",url:"https://saunasumatakyo.jp/",logo:"trip-train.png",bg:"#1B2350"},
+ {wait:1,name:"JUURI SAUNA",photo:"ph-juuri.jpg",text:"宮城・女川町の出島。島の間伐材を生かした貸切サウナです。",prize:"貸切サウナ",n:1,unit:"組",kind:"体験",url:"https://tabichat.jp/engine/hotels/juuri_sauna/dayuse"},
+ {name:"SAUNA NAYA",photo:"ph-naya.jpg",text:"茨城・古河。お茶農家が監修する、納屋を改装した薪サウナです。",prize:"薪サウナ ペアチケット",n:5,unit:"組",kind:"体験",url:"https://naya-sauna.studio.site/",logo:"naya.svg"},
+ {name:"HOLE37",photo:"ph-hole37.jpg",text:"茨城・つくば。筑波国際カントリークラブにある、1日2組限定の貸切サウナ付きグランピング施設です。",prize:"ゴルフラウンド ご招待（宿泊付き）",n:1,unit:"組",kind:"ご招待",url:"https://hole37.com/",logo:"hole37.png"},
  {wait:1,name:"sauna kolme kylä",text:"岡山市。2つのサウナ室と、音を聴ける水風呂がある施設です。",prize:"サウナ",n:1,unit:"組",kind:"体験",url:"https://sauna-kolme-kyla.jp/",logo:"kolme-kyla.png"},
+];
+// 5周年スポンサー。協賛企業（景品）とは別の、大きな枠で出る。{name, text（宣伝文）, url, logo, photo} を並べる
+const BACKERS=[
+ {name:"サウナ不動産",text:"サウナ付きの物件を探せる、サウナ専門の不動産サイトです。",url:"https://saunafudosan.com/",logo:"sauna-fudosan.png"},
 ];
 // 協賛ではない参加企業はこちら。{name, text, url, logo} を並べる
 const MEMBERS=[];
 // ▲ ここまで ▲
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function cards(list,ul,wait){ul.hidden=!list.length;wait.hidden=!!list.length;ul.replaceChildren(...list.map(c=>{const li=el("li"),l=el("div","logo"),n=el("b","",c.name);
-  if(c.logo){const i=el("img");i.src=c.logo;i.alt="";i.loading="lazy";if(c.bg)i.style.cssText="background:"+c.bg+";padding:8px;border-radius:5px";l.append(i)}else l.append(el("strong","",c.name));
+  if(c.photo){const i=el("img","ph");i.src=c.photo;i.alt=c.name+"の写真";if(c.pos)i.style.objectPosition=c.pos;i.loading="lazy";li.append(i);l.hidden=true}
+  if(c.logo){const i=el("img");i.src=c.logo;i.alt="";i.loading="lazy";if(c.bg)i.style.cssText="background:"+c.bg+";padding:8px;border-radius:5px";l.append(i)}else l.hidden=true;
   if(c.wait)n.append(" ",el("i","","確認中"));li.append(l,n);if(c.text)li.append(el("p","",c.text));if(/^https?:\/\//.test(c.url||"")){const a=el("a","",c.url.includes("instagram.com")?"Instagramを見る":"公式サイトを見る");a.href=c.url;a.target="_blank";a.rel="noopener";li.append(a)}return li}))}
 $("pList").replaceChildren(...SPONSORS.filter(p=>p.prize).map(p=>{const li=el("li"),g=el("div","lg"),d=el("div","tx"),t=el("div","stub"),q=el("em","",p.n||1);
   if(p.logo){const i=el("img");i.src=p.logo;i.alt=p.name+"のロゴ";if(p.bg){i.style.cssText="background:"+p.bg+";padding:7px;border-radius:5px"}g.append(i)}else g.append(el("strong","",p.name));
@@ -343,7 +357,8 @@ $("pList").replaceChildren(...SPONSORS.filter(p=>p.prize).map(p=>{const li=el("l
   q.append(el("small","",p.unit||"組"));const v=el("span");p.gift?v.append("プレゼント"):v.append(p.kind||"ご招待",el("br"),"チケット");t.append(q,v);li.append(g,d,t);return li}));
 const plain=SPONSORS.filter(p=>!p.prize);cards(plain,$("sList"),$("sWait"));
 $("pList").hidden=plain.length===SPONSORS.length;$("sWait").hidden=SPONSORS.length>0;$("pMore").hidden=!SPONSORS.length;
-cards([...SPONSORS,...MEMBERS],$("mList"),$("mWait"));
+cards(BACKERS,$("bList"),$("bWait"));$("bWait").hidden=true;$("backers").hidden=!BACKERS.length;
+cards([...BACKERS,...SPONSORS,...MEMBERS],$("mList"),$("mWait"));
 $("copyAdr").onclick=async()=>{const b=$("copyAdr");try{await navigator.clipboard.writeText($("adr").textContent);b.textContent="コピーしました"}catch{b.textContent="コピーできませんでした"}setTimeout(()=>b.textContent="住所をコピー",2500)};
 // 地図は公開したサイトでだけ出る（下書きの画面では外の地図を埋め込めない）
 if(!DRAFT){const m=el("iframe");m.src="https://www.google.com/maps?q="+encodeURIComponent("東京都千代田区麹町1丁目4-4")+"&z=17&hl=ja&output=embed";m.loading="lazy";m.title="LIFULL TABLEの地図";m.referrerPolicy="no-referrer-when-downgrade";$("map").append(m);$("map").hidden=false}

@@ -5,10 +5,10 @@
 <title>サーマル5周年パーティー</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="サーマルクライムスタジオ富士 5周年パーティー">
-<meta property="og:description" content="2027年3月18日（木）19:00〜22:00　LIFULL TABLE（東京・半蔵門）">
+<meta property="og:title" content="サーマルクライムスタジオ富士 5周年記念WEEK">
+<meta property="og:description" content="2027年3月14日〜18日。最終日の3月18日（木）19:00〜22:00　LIFULL TABLE（東京・半蔵門）">
 <meta property="og:type" content="website">
-<meta name="description" content="2027年3月18日（木）、LIFULL TABLEで開く、サーマルクライムスタジオ富士の5周年パーティーのご案内です。">
+<meta name="description" content="サーマルクライムスタジオ富士 5周年記念WEEK（2027年3月14日〜18日）のご案内です。最終日の3月18日（木）に、LIFULL TABLEでパーティーを開きます。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* 夜の色に、ロゴの赤い富士。写真は使わず、稜線と日付の数字を大きく。左に見出し、右に中身の2列で進む */
@@ -81,6 +81,13 @@ h2{font-size:24px;font-weight:500;line-height:1.7;letter-spacing:.1em;text-wrap:
 .flow b{font-size:18px;font-weight:500;display:block}
 .flow p{color:var(--sub);font-size:16px;line-height:1.8}
 .flow+.small{margin-top:20px}
+.wkl li{grid-template-columns:190px minmax(0,1fr)}
+.wkl em{font-style:normal;color:var(--ember);font-weight:500;margin-right:14px}
+.wkl li.fin{border-top:2px solid var(--ember);margin-top:14px;padding-top:34px}.wkl li.fin time{color:var(--ember);font-size:54px;line-height:.9}
+.wkl .tag{display:block;font:400 13px/1 var(--num);letter-spacing:.3em;color:var(--ember);margin-bottom:10px}.wkl li.fin b{font-size:24px;letter-spacing:.04em}.wkl li.fin .say{color:var(--ink);font-size:17px;margin:6px 0 8px}
+.when2{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--edge);padding:2px 10px;margin-bottom:10px;border-radius:2px}.when2.all{color:var(--ember);border-color:var(--ember)}
+.hero .fin{display:block;font:400 20px/1 var(--num);letter-spacing:.34em;color:var(--ember);margin-bottom:12px}.side strong{display:block;font-weight:500;font-size:17px;letter-spacing:.06em;line-height:1.6;margin-bottom:14px}
+.hero .wk{margin-top:26px;font-size:15px;letter-spacing:.14em;color:var(--sub)}.hero .wk b{display:block;margin-top:4px;font:300 26px/1.3 var(--num);letter-spacing:.06em;color:var(--ink)}
 .gift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
 .gift h3{font-size:18px;font-weight:500;line-height:1.7;margin-bottom:8px}
 .gift p{color:var(--sub);font-size:16px}
@@ -145,6 +152,7 @@ fieldset{border:0;margin:0;padding:0}
 input[type=text],input[type=email],select,textarea{width:100%;background:var(--deep);border:1px solid var(--edge);color:var(--ink);font:inherit;font-size:17px;line-height:1.6;padding:13px 14px;border-radius:2px}
 textarea{min-height:110px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.opts.col{flex-direction:column;align-items:stretch}
 .opts label{display:flex;align-items:center;gap:10px;border:1px solid var(--edge);padding:11px 18px;cursor:pointer;border-radius:2px}
 .opts label:has(:checked){border-color:var(--ember);background:rgb(255 84 64/.14)}
 .opts input,.chk input{accent-color:var(--ember);width:19px;height:19px;flex:none}
@@ -169,7 +177,7 @@ footer img{height:52px;width:auto}
   .two{grid-template-columns:minmax(0,1fr);gap:26px}
   h2{font-size:22px}.lead{font-size:17px}
   .facts>div{grid-template-columns:minmax(0,1fr);padding:16px 0}.facts dd{font-size:17px}
-  .flow li{grid-template-columns:92px minmax(0,1fr);gap:14px}.flow time{font-size:29px}.flow b{font-size:17px}
+  .flow li{grid-template-columns:92px minmax(0,1fr);gap:14px}.flow time{font-size:29px}.wkl li{grid-template-columns:112px minmax(0,1fr)}.wkl time{font-size:23px}.wkl em{display:block;margin:0}.hero .fin{font-size:17px}.side strong{font-size:16px}.wkl li.fin time{font-size:34px}.wkl li.fin b{font-size:20px}.wkl li.fin .say{font-size:16px}.hero .wk{margin-top:16px;font-size:13px}.hero .wk b{font-size:19px;letter-spacing:.03em}.flow b{font-size:17px}
   .prize li{grid-template-columns:84px minmax(0,1fr) 78px}.prize .lg{padding:10px 0 10px 12px}.prize .lg img{max-height:64px}
   .prize .tx{padding:12px}.prize b{font-size:16px}.prize .stub span{font-size:11px}
   .gift{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -181,7 +189,7 @@ footer img{height:52px;width:auto}
 <body>
 <header class="bar"><div class="in">
   <a href="#top" aria-label="ページの先頭へ"><img class="logo-w" src="logo-white.png" alt="Thermal Climb Studio Fuji"><img class="logo-c" src="logo-color.png" alt="Thermal Climb Studio Fuji"></a>
-  <nav aria-label="ページ内"><a href="#info">開催概要</a><a href="#flow">当日の流れ</a><a href="#backers" id="navB">スポンサー</a><a href="#sponsors">協賛企業</a><a href="#members">参加される会社・施設</a><a href="#access">アクセス</a></nav>
+  <nav aria-label="ページ内"><a href="#week">WEEK</a><a href="#info">開催概要</a><a href="#flow">最終日の流れ</a><a href="#backers" id="navB">スポンサー</a><a href="#sponsors">協賛企業</a><a href="#members">参加される会社・施設</a><a href="#access">アクセス</a></nav>
   <a class="cta" href="#entry">参加を申し込む</a>
 </div></header>
 
@@ -190,13 +198,14 @@ footer img{height:52px;width:auto}
   <svg class="ridge sp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 46C22 43 42 35 54 24C57 21 60 25 63 22.5C66 20.5 69 24 72 22C74 20.6 76 21.6 78 24C86 33 94 38 100 40V100H0Z"/><path class="up" d="M0 46C22 43 42 35 54 24C57 21 60 25 63 22.5C66 20.5 69 24 72 22C74 20.6 76 21.6 78 24C86 33 94 38 100 40"/></svg>
   <div class="in">
     <div class="top">
-      <h1>サーマルクライムスタジオ富士　<span>5周年パーティー</span></h1>
+      <h1>サーマルクライムスタジオ富士　<span>5周年記念WEEK</span></h1>
       <p class="catch">会わせたい人が、<br>たくさんいます。</p>
       <p class="sub">サーマル5周年、いい人ばかりの夜。</p>
+      <p class="wk">5周年記念WEEK<b>2027.3.14 — 3.18</b></p>
     </div>
     <div class="when">
       <p class="big" aria-label="3月18日">3.18</p>
-      <div class="side"><b>2027 Thu. 19:00</b>LIFULL TABLE（東京・半蔵門）<br>ご紹介制・先着130名<br><a class="cta" href="#entry">参加を申し込む</a></div>
+      <div class="side"><span class="fin">GRAND FINALE</span><strong>5周年記念WEEKの最後を飾る、最終日のパーティー</strong><b>2027 Thu. 19:00</b>LIFULL TABLE（東京・半蔵門）<br>ご紹介制・先着130名<br><a class="cta" href="#entry">参加を申し込む</a></div>
     </div>
   </div>
 </div>
@@ -204,27 +213,43 @@ footer img{height:52px;width:auto}
 <section><div class="in two">
   <h2>ごあいさつ</h2>
   <div>
-    <p class="lead">サーマルは2027年3月で5周年を迎えます。続けてこられたのは、通ってくださる方がいたからです。</p>
-    <p class="lead">お礼を伝えたくて、東京でパーティーを開きます。本当にお世話になっている方と、その方からのご紹介だけでお招きする、サウナ好きの会です。はじめて会う方どうしがつながる、交流会も兼ねています。</p>
+    <p class="lead">2022年、知り合いが一人もいない富士の山のふもとで、サーマルは始まりました。それから5年。都内から、全国から、山の奥まで足を運んでくださる方がいたから、ここまで続けてこられました。本当にありがとうございます。</p>
+    <p class="lead">サーマルには、本当にいろいろな方が来られます。経営者、スポーツ選手、士業の方、面白い取り組みをされている方。「この人とこの人が出会ったら、きっと何かが始まる」。そう思うことが、何度もありました。</p>
+    <p class="lead">だから5周年は、その方々に集まっていただくことにしました。3月14日からの5日間を「5周年記念WEEK」として、富士で少人数の夜を3回、最終日の3月18日には東京で大きなパーティーを開きます。お世話になっている方と、その方からのご紹介だけでお招きする、サウナ好きの会です。</p>
+    <p class="lead">会わせたい人が、たくさんいます。お会いできるのを楽しみにしています。</p>
     <p class="sign">サーマルクライムスタジオ富士<b>山田英介</b></p>
   </div>
 </div></section>
 
+<section id="week"><div class="in two">
+  <div><h2>5周年記念WEEK</h2><p class="intro">3月14日から18日までの5日間を、5周年記念WEEKとしてお祝いします。3月14日から17日は、富士のサーマルで少人数の夜を3回。最終日の3月18日は、東京で大きなパーティーを開きます。富士の夜も、最終日のパーティーも、参加される方どうしの交流を目的としています。どれか1つだけのご参加も、両方のご参加も、大歓迎です。富士の夜は、回ごとにご参加いただける方が決まっています。</p></div>
+  <div>
+    <ol class="flow wkl">
+      <li><time>3.14–15</time><div><b>サーマルで過ごす夜　第1夜</b><p><em>40歳以上の方限定</em>サーマルクライムスタジオ富士・15名限定</p><p>14:00 チェックイン／翌日 11:00 チェックアウト</p><p>参加費 33,000円（税込・お一人・2食付き）</p><p>キャンセル料　2月11日まで無料／2月12日〜3月10日 50%／3月11日〜当日 100%</p></div></li>
+      <li><time>3.15–16</time><div><b>サーマルで過ごす夜　第2夜</b><p><em>25〜39歳の方限定</em>サーマルクライムスタジオ富士・15名限定</p><p>14:00 チェックイン／翌日 11:00 チェックアウト</p><p>参加費 33,000円（税込・お一人・2食付き）</p><p>キャンセル料　2月12日まで無料／2月13日〜3月11日 50%／3月12日〜当日 100%</p></div></li>
+      <li><time>3.16–17</time><div><b>サーマルで過ごす夜　第3夜</b><p><em>経営者の方限定</em>サーマルクライムスタジオ富士・15名限定</p><p>14:00 チェックイン／翌日 11:00 チェックアウト</p><p>参加費 33,000円（税込・お一人・2食付き）</p><p>キャンセル料　2月13日まで無料／2月14日〜3月12日 50%／3月13日〜当日 100%</p></div></li>
+      <li class="fin"><time>3.18</time><div><span class="tag">GRAND FINALE</span><b>最終日　5周年パーティー</b><p class="say">5周年記念WEEKの締めくくり。みんなで集まる、いちばん大きな夜です。</p><p>東京・LIFULL TABLE　19:00〜22:00・先着130名</p><p>抽選会と、協賛企業のご紹介は、この日に行います。</p></div></li>
+    </ol>
+    <p class="small">rei nakanishiとの限定記念品と、サーマル特別体験チケットは、どの日程に参加される方にもお渡しします。</p>
+    <p class="small">サーマルで過ごす夜の参加費は、当日、現地でお支払いください。キャンセル料は、それぞれの日程から数えて、最終日のパーティーと同じ日数で決めています（50%は16,500円、100%は33,000円）。お申し込みは、<a href="#entry">下のフォーム</a>で日程をお選びください。</p>
+  </div>
+</div></section>
+
 <section id="info"><div class="in two">
-  <h2>開催概要</h2>
+  <h2>最終日のパーティー<br>開催概要</h2>
   <dl class="facts">
     <div><dt>日時</dt><dd>2027年3月18日（木）19:00〜22:00<small>受付は18:30から</small></dd></div>
     <div><dt>会場</dt><dd>LIFULL TABLE<small>東京都千代田区麹町1-4-4 1F（半蔵門駅 徒歩3分ほど）　<a href="#access">行き方を見る</a></small></dd></div>
     <div><dt>参加費</dt><dd>16,500円（税込）<small>BBQ、飲み放題、サーマル特別体験チケット付き</small></dd></div>
     <div><dt>ご参加</dt><dd>ご紹介制<small>サーマルからご案内した方と、その方のご紹介に限ります</small></dd></div>
     <div><dt>定員</dt><dd>先着130名<small>定員になり次第、締め切ります</small></dd></div>
-    <div id="cancel"><dt>キャンセル料</dt><dd>2月15日まで 無料<br>2月16日〜3月14日 参加費の50%<br>3月15日〜当日 参加費の100%<small>お一人あたりの金額は、50%が8,250円、100%が16,500円です。ご連絡は、お申し込み後に届くメールへの返信でお願いします</small></dd></div>
+    <div id="cancel"><dt>キャンセル料</dt><dd>2月15日まで 無料<br>2月16日〜3月14日 参加費の50%<br>3月15日〜当日 参加費の100%<small>お一人あたりの金額は、50%が8,250円、100%が16,500円です。サーマルで過ごす夜のキャンセル料は、回ごとに期間がちがいます。<a href="#week">5周年記念WEEKの欄</a>をご覧ください。ご連絡は、お申し込み後に届くメールへの返信でお願いします</small></dd></div>
     <div><dt>お持ちもの</dt><dd>名刺<small>交流会も兼ねているため、ご用意をお願いします</small></dd></div>
   </dl>
 </div></section>
 
 <section id="flow"><div class="in two">
-  <h2>当日の流れ</h2>
+  <h2>最終日の流れ</h2>
   <div>
     <ol class="flow">
       <li><time>18:30</time><div><b>受付</b></div></li>
@@ -238,26 +263,38 @@ footer img{height:52px;width:auto}
 </div></section>
 
 <section><div class="in two">
-  <h2>この日のために<br>用意するもの</h2>
+  <h2>5周年のために<br>用意するもの</h2>
   <div class="gift">
-    <div><h3>岩井慶太郎さんのBBQ</h3><p>はじめての方どうしでも会話が生まれるBBQを手がけるBBQ研究家です。この日のために焼いてくださいます。<br><a href="https://www.instagram.com/keitaroiwai/" target="_blank" rel="noopener">Instagramを見る</a></p></div>
-    <div><h3>rei nakanishiとの限定記念品</h3><p>5周年のためだけのコラボ記念品です。</p></div>
-    <div><h3>サーマル特別体験チケット</h3><p>参加される方にお渡しします。次は富士でお会いしましょう。</p></div>
-    <div><h3>抽選会の豪華景品</h3><p>決まったものから、このページでお知らせします。<br><a href="#sponsors">景品を見る</a></p></div>
+    <div><span class="when2">最終日のパーティー</span><h3>岩井慶太郎さんのBBQ</h3><p>はじめての方どうしでも会話が生まれるBBQを手がけるBBQ研究家です。この日のために焼いてくださいます。<br><a href="https://www.instagram.com/keitaroiwai/" target="_blank" rel="noopener">Instagramを見る</a></p></div>
+    <div><span class="when2 all">どの日程でも</span><h3>rei nakanishiとの限定記念品</h3><p>5周年のためだけのコラボ記念品です。富士の夜でも、最終日のパーティーでも、参加される方みなさんにお渡しします。</p></div>
+    <div><span class="when2 all">どの日程でも</span><h3>サーマル特別体験チケット</h3><p>富士の夜でも、最終日のパーティーでも、参加される方みなさんにお渡しします。</p></div>
+    <div><span class="when2">最終日のパーティー</span><h3>抽選会の豪華景品</h3><p>決まったものから、このページでお知らせします。<br><a href="#sponsors">景品を見る</a></p></div>
   </div>
 </div></section>
 
 <section id="backers" class="light" hidden><div class="in two">
-  <div><h2>5周年<br>スポンサー</h2><p class="intro">この5周年パーティーを支えてくださるスポンサーのみなさまです。</p></div>
+  <div><h2>5周年<br>スポンサー</h2><p class="intro">最終日（3月18日）の5周年パーティーを支えてくださるスポンサーのみなさまです。</p></div>
   <div><ul class="co lead-co" id="bList"></ul><p hidden id="bWait"></p></div>
 </div></section>
 <section id="sponsors" class="light"><div class="in two">
-  <div><h2>協賛企業</h2><p class="intro">抽選会の景品などのご協賛を、こちらのみなさまにご相談しています。「確認中」の内容は、変わることがあります。</p><p class="intro">会場には協賛企業のブースをご用意します。パンフレットもお持ち帰りいただけます。</p></div>
-  <div><ul class="prize" id="pList"></ul><ul class="co" id="sList"></ul><p class="wait" id="sWait" hidden>協賛企業は、決まり次第ここでご紹介します。</p><p class="small" id="pMore">ほかの協賛企業と景品も、決まったものから順に載せていきます。</p></div>
+  <div><h2>協賛企業</h2><p class="intro">最終日（3月18日）のパーティーで行う抽選会に、こちらのみなさまから景品をご協賛いただいています。</p><p class="intro">パーティーの会場には、協賛企業のパンフレットや商品を置く共用スペースをご用意します。</p></div>
+  <div><ul class="prize" id="pList"></ul><ul class="co" id="sList"></ul><p class="wait" id="sWait" hidden>協賛企業は、決まり次第ここでご紹介します。</p><p class="small" id="pMore">ほかの協賛企業と景品も、決まったものから順に載せていきます。協賛は<a href="#recruit">まだまだ募集しています</a>。</p></div>
+</div></section>
+
+<section id="recruit" class="light"><div class="in two">
+  <div><h2>協賛・スポンサー<br>まだまだ募集中</h2></div>
+  <div>
+    <p class="lead">最終日のパーティーを一緒に盛り上げてくださる企業・施設を、まだまだ募集しています。景品を1点だけ、というご協力も大歓迎です。「まずは話を聞きたい」だけでも、お気軽にどうぞ。</p>
+    <dl class="facts" style="margin-top:28px">
+      <div><dt>物品でのご協賛</dt><dd>抽選会の景品、お土産、飲みもの・食材<small>特設サイトの「協賛企業」の欄と、抽選会の中でご紹介します</small></dd></div>
+      <div><dt>スポンサー</dt><dd>パーティーを支えていただく協賛金<small>内容と金額は、資料をお送りしてご説明します</small></dd></div>
+    </dl>
+    <p style="margin-top:32px"><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfBhzUXYI00eLxgH4G0qNxo0ZswSHd5NKRGo8DLmGvOSjHtVw/viewform" target="_blank" rel="noopener">協賛・スポンサーを申し込む</a></p>
+  </div>
 </div></section>
 
 <section id="members" class="light"><div class="in">
-  <div class="two" style="margin-bottom:36px"><h2>参加される<br>会社・施設</h2><p class="lead">当日お会いできる方の会社や施設をご紹介します。気になるところがあれば、会場で声をかけてください。</p></div>
+  <div class="two" style="margin-bottom:36px"><h2>参加される<br>会社・施設</h2><p class="lead">最終日のパーティーでお会いできる方の会社や施設をご紹介します。気になるところがあれば、会場で声をかけてください。</p></div>
   <ul class="co" id="mList"></ul><p class="wait" id="mWait" hidden>参加される会社・施設は、お申し込みのあと順番にご紹介します。</p>
 </div></section>
 
@@ -286,7 +323,7 @@ footer img{height:52px;width:auto}
 </div></section>
 
 <section id="entry"><div class="in two">
-  <div><h2>参加のお申し込み</h2><p class="intro">ご紹介制・先着130名です。お支払いの方法は、お申し込みのあとにご案内します。</p></div>
+  <div><h2>参加のお申し込み</h2><p class="intro">最終日のパーティーは、ご紹介制・先着130名です。お支払いの方法は、お申し込みのあとにご案内します。</p><p class="intro">サーマルで過ごす夜は、各回15名限定です。参加費は、当日に現地でお支払いください。</p></div>
   <div id="openForm" hidden><p class="lead">お申し込みは、専用のフォームで受け付けています。2分ほどで終わります。</p><p style="margin-top:26px"><a class="cta" id="formLink" target="_blank" rel="noopener">申し込みフォームを開く</a></p></div>
   <p class="wait" id="soon" hidden>お申し込みの受付は、まもなく始まります。始まりましたら、このページからお申し込みいただけます。</p>
   <form id="form" novalidate>
@@ -295,21 +332,24 @@ footer img{height:52px;width:auto}
     <label class="f"><span>メールアドレス<i>必須</i></span><input type="email" id="eMail" autocomplete="email" maxlength="160"></label>
     <fieldset><legend>ご参加<i>必須</i></legend><div class="opts">
       <label><input type="radio" name="join" id="j1" value="参加します">参加します</label><label><input type="radio" name="join" id="j2" value="検討中">検討中</label><label><input type="radio" name="join" id="j3" value="今回は不参加">今回は不参加</label></div></fieldset>
-    <label class="f"><span>参加人数（ご本人を含む）</span><select id="eN"><option>1人</option><option>2人</option><option>3人</option><option>4人</option><option>5人</option></select></label>
+    <fieldset id="daysBox"><legend>ご参加の日程</legend><p class="small">参加される日程を、すべて選んでください。5周年記念WEEKの中から選べます。3月14日〜17日は、サーマルクライムスタジオ富士で過ごす夜です（3回・各回15名限定）。回ごとに、ご参加いただける方が決まっています。14:00 チェックイン、翌日 11:00 チェックアウト。参加費は、お一人 33,000円（税込・2食付き）で、当日に現地でお支払いいただきます。</p><div class="opts col">
+      <label><input type="checkbox" name="days" value="3月14日（日）〜15日（月） サーマルで過ごす夜 第1夜・40歳以上の方限定（サーマルクライムスタジオ富士・15名）">3月14日（日）〜15日（月）　サーマルで過ごす夜 第1夜（40歳以上の方限定・15名）</label><label><input type="checkbox" name="days" value="3月15日（月）〜16日（火） サーマルで過ごす夜 第2夜・25〜39歳の方限定（サーマルクライムスタジオ富士・15名）">3月15日（月）〜16日（火）　サーマルで過ごす夜 第2夜（25〜39歳の方限定・15名）</label><label><input type="checkbox" name="days" value="3月16日（火）〜17日（水） サーマルで過ごす夜 第3夜・経営者の方限定（サーマルクライムスタジオ富士・15名）">3月16日（火）〜17日（水）　サーマルで過ごす夜 第3夜（経営者の方限定・15名）</label><label><input type="checkbox" name="days" id="dParty" value="3月18日（木）19:00〜 最終日・5周年パーティー（東京・LIFULL TABLE）" checked>3月18日（木）19:00〜　最終日・5周年パーティー（東京・LIFULL TABLE）</label></div></fieldset>
+    <label class="f"><span>参加人数（ご本人を含む）</span><select id="eN"><option>1人</option><option>2人</option><option>3人</option><option>4人</option><option>5人</option><option>6人以上</option></select></label>
+    <label class="f" id="otherBox" hidden><span>その他の人数（6人以上のとき）</span><input type="text" id="eOther" inputmode="numeric" maxlength="3" placeholder="例：8"><small class="small">人数を数字でご記入ください。6人目からのお名前は「ひとこと」にお書きください。</small></label>
     <label class="f" id="w2" hidden><span>2人目のお名前</span><input type="text" id="eW2" maxlength="80" placeholder="例：山田 太郎（会社名）"></label>
     <label class="f" id="w3" hidden><span>3人目のお名前</span><input type="text" id="eW3" maxlength="80" placeholder="例：山田 太郎（会社名）"></label>
     <label class="f" id="w4" hidden><span>4人目のお名前</span><input type="text" id="eW4" maxlength="80" placeholder="例：山田 太郎（会社名）"></label>
     <label class="f" id="w5" hidden><span>5人目のお名前</span><input type="text" id="eW5" maxlength="80" placeholder="例：山田 太郎（会社名）"></label>
     <label class="f"><span>食べられないもの、アレルギー</span><input type="text" id="eFood" maxlength="200"></label>
     <label class="f"><span>どなたのご紹介ですか<i>必須</i></span><input type="text" id="eBy" maxlength="80" placeholder="例：サーマルの山田"></label>
-    <fieldset><legend>協賛などのご協力</legend><p class="small">抽選会の景品や飲みもののご提供など、応援していただける方を探しています。協賛企業には、会場にパンフレットを置くスペースもご用意します。</p><div class="opts">
+    <fieldset><legend>協賛などのご協力</legend><p class="small">最終日（3月18日）のパーティーの、抽選会の景品や飲みもののご提供など、応援していただける方を探しています。協賛企業には、会場にパンフレットを置くスペースもご用意します。</p><div class="opts">
       <label><input type="radio" name="help" id="h1" value="協力できる">協力できる</label><label><input type="radio" name="help" id="h2" value="相談したい">相談したい</label><label><input type="radio" name="help" id="h3" value="今回は参加のみ">今回は参加のみ</label></div></fieldset>
     <label class="f" id="helpBox" hidden><span>ご協力いただける内容</span><input type="text" id="eHelp" maxlength="300" placeholder="例：自社商品を景品に、お食事券 など"></label>
     <label class="f"><span>ひとこと</span><textarea id="eMemo" maxlength="1000"></textarea></label>
     <label class="chk"><input type="checkbox" id="eShow"><span>このサイトの「参加される会社・施設」で紹介してもよい</span></label>
-    <p class="small">いただいた情報は、このパーティーのご案内と準備にだけ使います。会社や施設の紹介は、掲載の前に内容を確認していただきます。</p>
+    <p class="small">いただいた情報は、5周年記念WEEKのご案内と準備にだけ使います。会社や施設の紹介は、掲載の前に内容を確認していただきます。</p>
     <p class="msg" id="eMsg" role="status" hidden></p>
-    <p class="small">2月16日以降のキャンセルには、<a href="#cancel">キャンセル料</a>がかかります。ご確認のうえ、お申し込みください。</p>
+    <p class="small">日程によって、2月12日以降のキャンセルには<a href="#cancel">キャンセル料</a>がかかります。ご確認のうえ、お申し込みください。</p>
     <div><button class="cta" type="submit">申し込む</button></div>
   </form>
 </div></section>
@@ -320,10 +360,10 @@ footer img{height:52px;width:auto}
 // ▼ 公開するときに直すところ ▼
 const DRAFT=false;
 const FORM_PAGE="https://docs.google.com/forms/d/e/1FAIpQLSe8BnX5kuzV7ZuimOy7Z6MTTi8FE9MmqZhAweJ3h7xcUWzNDw/viewform";
-const FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSe8BnX5kuzV7ZuimOy7Z6MTTi8FE9MmqZhAweJ3h7xcUWzNDw/formResponse",fields:{name:"entry.160468913",company:"entry.1633404820",email:"entry.617267413",join:"entry.1132303457",count:"entry.774069168",w2:"entry.747292038",w3:"entry.1399081356",w4:"entry.758819504",w5:"entry.1846793341",food:"entry.1629253123",by:"entry.833003556",help:"entry.1231959323",helpNote:"entry.166094453",memo:"entry.1476712341",show:"entry.296576904"}}; // 受け取り先のGoogleフォーム
+const FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSe8BnX5kuzV7ZuimOy7Z6MTTi8FE9MmqZhAweJ3h7xcUWzNDw/formResponse",fields:{name:"entry.160468913",company:"entry.1633404820",email:"entry.617267413",join:"entry.1132303457",days:"entry.2145930778",count:"entry.774069168",other:"entry.1990911229",w2:"entry.747292038",w3:"entry.1399081356",w4:"entry.758819504",w5:"entry.1846793341",food:"entry.1629253123",by:"entry.833003556",help:"entry.1231959323",helpNote:"entry.166094453",memo:"entry.1476712341",show:"entry.296576904"}}; // 受け取り先のGoogleフォーム
 // 協賛企業を足すときは1行ずつ並べる。{name:"会社名", prize:"景品名", n:数, unit:"組"か"枚", kind:"チケットの種類", gift:品物なら1（「プレゼント」と出る）, url:"https://…", logo:"ファイル名", bg:"ロゴの下の色", text:"紹介文"}
 const SPONSORS=[
- {name:"SAUNA BUG",photo:"ph-bug.jpg",text:"愛知・豊田。大きな薪ストーブの熱と蒸気、サウナ室で氷水を浴びる「BUGクナイプ」を体験できます。男性専用の施設です（レディースデイあり）。",prize:"無料ご招待（ご参加の全員に）",n:"全員",unit:" ",kind:"ご招待",url:"https://sauna-bug.com/"},
+ {name:"SAUNA BUG",text:"愛知・豊田。大きな薪ストーブの熱と蒸気、サウナ室で氷水を浴びる「BUGクナイプ」を体験できます。男性専用の施設です（レディースデイあり）。",prize:"無料ご招待（ご参加の全員に）",n:"全員",unit:" ",kind:"ご招待",url:"https://sauna-bug.com/",logo:"sauna-bug.png"},
  {name:"花王 めぐりズム",photo:"ph-megrhythm.jpg",text:"花王のブランド。約40℃の蒸気で温める「蒸気めぐるアイマスク」などをつくっています。",prize:"めぐりズム（ご参加の全員に）",n:"全員",unit:" ",gift:1,url:"https://www.kao.co.jp/megrhythm/",logo:"megrhythm.png"},
  {name:"Earthing MIYAMA",photo:"ph-miyama.jpg",text:"京都・美山。蔵のサウナが付いた、一棟貸しの宿です。",prize:"宿泊ご招待（6名さままで）",n:1,unit:"組",kind:"ご招待",url:"https://earthing-miyama.jp/",logo:"earthing-miyama.png"},
  {name:"千年オリーブテラス",photo:"ph-olive.jpg",pos:"center 48%",text:"香川・小豆島。海を望む宿と、オリーブのウェルネスガーデンです。写真は、メディテーションサウナヴィラ「tou」。",prize:"ペア宿泊ご招待（2名さま）",n:1,unit:"組",kind:"ご招待",url:"https://1000olive-terrace.com/",logo:"sennen-olive.svg"},
@@ -331,15 +371,12 @@ const SPONSORS=[
  {name:"TENT SAUNA BASE",text:"東京・池袋。完全紹介制の貸切テントサウナを運営しています。",prize:"池袋の完全紹介制 貸切テントサウナ",n:1,unit:"組",kind:"ご招待",url:"https://www.instagram.com/uryu_tentsaunabase/",logo:"tentsauna-base.png"},
  {name:"バスリエ株式会社",photo:"ph-bathlier.jpg",text:"お風呂グッズの企画・販売と、温浴施設のプロデュースを手がける会社です。",prize:"お風呂グッズセット",n:1,unit:"セット",gift:1,url:"https://www.bathlier.com/",logo:"bathlier.png"},
  {name:"SAUNA NOVA",photo:"ph-nova.jpg",text:"サウナのアパレルやグッズをつくるブランド。リカバリーウェア「YOIN」とサウナハットを、セットでご提供いただきます。",prize:"ウェア＆サウナハット セット",n:5,unit:"組",gift:1,url:"https://saunanova.shop/",logo:"sauna-nova.png"},
- {wait:1,name:"御殿場高原ビール",photo:"ph-gkb.jpg",pos:"center 88%",text:"静岡・御殿場。富士山のふもとで、1995年からつくられているクラフトビールです。",prize:"ビールの詰め合わせ",n:1,unit:"セット",gift:1,url:"https://www.gotemba-craftbeer.jp/",logo:"gkb.jpg"},
- {wait:1,name:"SHIGARAKI SAUNA",photo:"ph-shigaraki.jpg",text:"滋賀・信楽。土のサウナとお茶のサウナがある、一棟貸しの宿です。",prize:"一棟貸し宿泊（6名さままで）",n:1,unit:"組",kind:"ご招待",url:"http://shigaraki37.jp/",logo:"shigaraki.svg"},
  {name:"サウナ寸又峡-Trip Train",photo:"ph-triptrain.jpg",text:"静岡・川根本町。ヒノキのバレルサウナを貸切で楽しめます。",prize:"貸切バレルサウナ",n:1,unit:"組",kind:"体験",url:"https://saunasumatakyo.jp/",logo:"trip-train.png",bg:"#1B2350"},
- {wait:1,name:"JUURI SAUNA",photo:"ph-juuri.jpg",text:"宮城・女川町の出島。島の間伐材を生かした貸切サウナです。",prize:"貸切サウナ",n:1,unit:"組",kind:"体験",url:"https://tabichat.jp/engine/hotels/juuri_sauna/dayuse"},
  {name:"SAUNA NAYA",photo:"ph-naya.jpg",text:"茨城・古河。お茶農家が監修する、納屋を改装した薪サウナです。",prize:"薪サウナ ペアチケット",n:5,unit:"組",kind:"体験",url:"https://naya-sauna.studio.site/",logo:"naya.svg"},
  {name:"HOLE37",photo:"ph-hole37.jpg",text:"茨城・つくば。筑波国際カントリークラブにある、1日2組限定の貸切サウナ付きグランピング施設です。",prize:"ゴルフ・宿泊ご招待（4名さままで）",n:1,unit:"組",kind:"ご招待",url:"https://hole37.com/",logo:"hole37.png"},
  {name:"裾野カンツリー倶楽部",photo:"ph-susono.jpg",text:"静岡・裾野。富士山を望む、プロの大会も開かれるゴルフコースです。",prize:"ゴルフラウンド ペアご招待",n:2,unit:"組",kind:"ご招待",url:"https://www.susono-cc.co.jp/",logo:"susono-cc.png"},
+ {name:"安藤農園",photo:"ph-ando.jpg",pos:"center 70%",text:"静岡・富士。19代続く農園で、サーマルクライムスタジオ富士の契約農家です。お米5kgと「富士山玄米麺」のセットをご提供いただきます。",prize:"スペシャルセット（お米と玄米麺）",n:5,unit:"セット",gift:1,url:"https://lit.link/fujimaruaandonouen"},
  {name:"sauna KOHAKU",photo:"ph-kohaku.jpg",pos:"center 62%",text:"千葉・柏。柏駅から歩いて行ける、リカバリー型のサウナです。男性専用の施設です。",prize:"無料ご招待",n:1,unit:"枚",kind:"ご招待",url:"https://sauna-kohaku.com/"},
- {wait:1,name:"sauna kolme kylä",text:"岡山市。2つのサウナ室と、音を聴ける水風呂がある施設です。",prize:"サウナ",n:1,unit:"組",kind:"体験",url:"https://sauna-kolme-kyla.jp/",logo:"kolme-kyla.png"},
 ];
 // 5周年スポンサー。協賛企業（景品）とは別の、大きな枠で出る。{name, text（宣伝文）, url, logo, photo} を並べる
 const BACKERS=[
@@ -370,17 +407,21 @@ if(DRAFT){$("form").hidden=true;$("openForm").hidden=false;$("formLink").href=FO
 if(!FORM.action){$("form").hidden=true;$("soon").hidden=false}
 const say=(t,err)=>{$("eMsg").textContent=t;$("eMsg").className="msg"+(err?" err":"");$("eMsg").hidden=false};
 document.querySelectorAll("[name=help]").forEach(x=>x.onchange=()=>{$("helpBox").hidden=$("h3").checked});
-const seats=()=>{for(let n=2;n<6;n++)$("w"+n).hidden=n>(parseInt($("eN").value)||1)};$("eN").onchange=seats;
+const seats=()=>{for(let n=2;n<6;n++)$("w"+n).hidden=n>(parseInt($("eN").value)||1);$("otherBox").hidden=$("eN").value!=="6人以上"};$("eN").onchange=seats;
 $("form").onsubmit=async e=>{e.preventDefault();const join=document.querySelector("[name=join]:checked")?.value;
   if(!$("eName").value.trim()){say("お名前を入れてください。",1);return $("eName").focus()}
   if(!/^\S+@\S+\.\S+$/.test($("eMail").value.trim())){say("メールアドレスを確認してください。",1);return $("eMail").focus()}
   if(!join){say("参加するかどうかを選んでください。",1);return $("j1").focus()}
+  const days=[...document.querySelectorAll("[name=days]:checked")].map(x=>x.value);
+  if(join==="参加します"&&!days.length){say("参加される日程を選んでください。",1);return $("dParty").focus()}
+  if($("eN").value==="6人以上"&&!(parseInt($("eOther").value.normalize("NFKC"))>=6)){say("6人以上のときは、人数を数字で入れてください。",1);return $("eOther").focus()}
   if(!$("eBy").value.trim()){say("ご紹介者のお名前を入れてください。サーマルから直接ご案内した方は、担当者の名前で大丈夫です。",1);return $("eBy").focus()}
   if(!FORM.action)return say("受付はまだ始まっていません。この内容は送信されていません。",1);
-  const v={name:$("eName").value,company:$("eCo").value,email:$("eMail").value,join,count:$("eN").value,...Object.fromEntries([2,3,4,5].map(n=>["w"+n,$("w"+n).hidden?"":$("eW"+n).value])),food:$("eFood").value,by:$("eBy").value,memo:$("eMemo").value,help:document.querySelector("[name=help]:checked")?.value||"",helpNote:$("h3").checked?"":$("eHelp").value,show:$("eShow").checked?"紹介してもよい":"紹介しない"},b=new URLSearchParams();
+  const v={name:$("eName").value,company:$("eCo").value,email:$("eMail").value,join,count:$("eN").value,other:$("eN").value==="6人以上"?$("eOther").value.normalize("NFKC"):"",...Object.fromEntries([2,3,4,5].map(n=>["w"+n,$("w"+n).hidden?"":$("eW"+n).value])),food:$("eFood").value,by:$("eBy").value,memo:$("eMemo").value,help:document.querySelector("[name=help]:checked")?.value||"",helpNote:$("h3").checked?"":$("eHelp").value,show:$("eShow").checked?"紹介してもよい":"紹介しない"},b=new URLSearchParams();
   for(const[k,x]of Object.entries(v))if(FORM.fields[k]&&x.trim())b.append(FORM.fields[k],x.trim());
+  if(join!=="今回は不参加")for(const x of days)b.append(FORM.fields.days,x);
   const btn=e.target.querySelector("button");btn.disabled=true;
-  try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b});e.target.reset();$("helpBox").hidden=true;seats();say("送信しました。確認のメールをお送りします。届かないときは、迷惑メールのフォルダもご確認ください。")}
+  try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b});e.target.reset();$("helpBox").hidden=true;seats();$("dParty").checked=true;say("送信しました。確認のメールをお送りします。届かないときは、迷惑メールのフォルダもご確認ください。")}
   catch{say("送信できませんでした。通信を確認して、もう一度お試しください。",1)}finally{btn.disabled=false}};
 </script>
 </body>

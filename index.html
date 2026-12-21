@@ -158,7 +158,11 @@ textarea{min-height:110px;resize:vertical}
 .opts input,.chk input{accent-color:var(--ember);width:19px;height:19px;flex:none}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.8}.chk input{margin-top:5px}
 .msg{font-weight:500}.msg.err{color:var(--bad)}
-#done{outline:0;border:2px solid var(--ember);padding:34px 32px;background:var(--deep);border-radius:2px}#done .ok{font-size:26px;font-weight:500;letter-spacing:.06em;color:var(--ember);margin-bottom:10px}#done .facts{margin:22px 0}#done .facts>div{padding:12px 0}
+#fin{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;padding:28px;opacity:0;transition:opacity 1.4s ease}#fin.on{opacity:1}#fin[hidden]{display:none}
+.fin-box{max-width:520px;text-align:center;transform:translateY(14px);transition:transform 1.4s ease}#fin.on .fin-box{transform:none}
+.fin-mark{width:84px;height:84px;margin:0 auto 30px;border:2px solid var(--ember);border-radius:50%;position:relative}.fin-mark::after{content:"";position:absolute;left:29px;top:20px;width:22px;height:36px;border:solid var(--ember);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.fin-t{font-size:clamp(30px,6vw,42px);font-weight:300;line-height:1.5;letter-spacing:.08em;color:var(--ink)}.fin-s{margin-top:18px;font-size:18px;line-height:1.9}.fin-n{margin:22px 0 30px;font-size:15px;color:var(--sub);line-height:1.8}
+#done{scroll-margin-top:96px;outline:0;border:2px solid var(--ember);padding:34px 32px;background:var(--deep);border-radius:2px}#done .ok{font-size:26px;font-weight:500;letter-spacing:.06em;color:var(--ember);margin-bottom:10px}#done .facts{margin:22px 0}#done .facts>div{padding:12px 0}
 .btn2{font:inherit;font-size:15px;letter-spacing:.08em;background:none;border:1px solid var(--edge);color:var(--ink);padding:11px 22px;border-radius:999px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:48px 0 64px;color:var(--sub);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
@@ -354,6 +358,13 @@ footer img{height:52px;width:auto}
     <p class="small">日程によって、2月12日以降のキャンセルには<a href="#cancel">キャンセル料</a>がかかります。ご確認のうえ、お申し込みください。</p>
     <div><button class="cta" type="submit">申し込む</button></div>
   </form>
+  <div id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finT"><div class="fin-box">
+    <div class="fin-mark" aria-hidden="true"></div>
+    <p class="fin-t" id="finT">お申し込みが<br>完了しました！</p>
+    <p class="fin-s">ありがとうございます！<br>お会いできるのを楽しみにしています。</p>
+    <p class="fin-n">ご入力のメールアドレスに、確認のメールをお送りしました。</p>
+    <button class="cta" type="button" id="finOk">申し込んだ内容を見る</button>
+  </div></div>
   <div id="done" hidden tabindex="-1">
     <p class="ok">お申し込みが完了しました！</p>
     <p class="lead">ありがとうございます！ 下の内容で承りました。お会いできるのを楽しみにしています。</p>
@@ -431,12 +442,14 @@ $("form").onsubmit=async e=>{e.preventDefault();const join=document.querySelecto
   for(const[k,x]of Object.entries(v))if(FORM.fields[k]&&x.trim())b.append(FORM.fields[k],x.trim());
   if(join!=="今回は不参加")for(const x of days)b.append(FORM.fields.days,x);
   const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="送信しています…";
-  try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b});
+  try{await Promise.all([fetch(FORM.action,{method:"POST",mode:"no-cors",body:b}),new Promise(r=>setTimeout(r,1600))]); // 送信中の表示を、短くても1.6秒は見せる
     const rows=[["お名前",v.name],["メールアドレス",v.email],["ご参加",join],["日程",join==="今回は不参加"?"":[...document.querySelectorAll("[name=days]:checked")].map(x=>x.closest("label").textContent.trim()).join("\n")],["人数",join==="今回は不参加"?"":(v.other?v.other+"人":v.count)]].filter(r=>r[1]);
     $("doneList").replaceChildren(...rows.map(([k,x])=>{const d=el("div"),dd=el("dd");x.split("\n").forEach((t,i)=>{if(i)dd.append(el("br"));dd.append(t)});d.append(el("dt","",k),dd);return d}));
     $("form").hidden=true;$("done").hidden=false;$("eMsg").hidden=true;try{localStorage.removeItem(KEEP)}catch{}
-    $("done").scrollIntoView({block:"center"});$("done").focus({preventScroll:true})}
+    $("done").scrollIntoView({block:"start"});
+    $("fin").hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$("fin").classList.add("on")));$("finOk").focus({preventScroll:true})}
   catch{say("送信できませんでした。入力した内容は残っています。通信を確認して、もう一度「申し込む」を押してください。",1)}finally{btn.disabled=false;btn.textContent="申し込む"}};
+$("finOk").onclick=()=>{$("fin").classList.remove("on");setTimeout(()=>{$("fin").hidden=true;$("done").scrollIntoView({block:"start"});$("done").focus({preventScroll:true})},500)};
 $("again").onclick=()=>{$("form").reset();$("helpBox").hidden=true;seats();$("dParty").checked=true;$("done").hidden=true;$("form").hidden=false;$("eName").focus()};
 // 入力の途中でページを閉じたり読み込み直したりしても消えないように、この端末に控えておく（送信できたら消す）
 const KEEP="thermal5th-entry",fields=()=>[...$("form").querySelectorAll("input,select,textarea")].filter(x=>x.id||x.name);

@@ -335,7 +335,7 @@ footer img{height:52px;width:auto}
   <p class="wait" id="soon" hidden>お申し込みの受付は、まもなく始まります。始まりましたら、このページからお申し込みいただけます。</p>
   <form id="form" novalidate>
     <label class="f"><span>お名前<i>必須</i></span><input type="text" id="eName" autocomplete="name" maxlength="80"></label>
-    <label class="f"><span>会社名・肩書き</span><input type="text" id="eCo" autocomplete="organization" maxlength="120"></label>
+    <label class="f"><span>会社名・役職<i>必須</i></span><input type="text" id="eCo" autocomplete="organization" maxlength="120" placeholder="例：おふろ株式会社 代表取締役"></label>
     <label class="f"><span>メールアドレス<i>必須</i></span><input type="email" id="eMail" autocomplete="email" maxlength="160"></label>
     <fieldset><legend>ご参加<i>必須</i></legend><div class="opts">
       <label><input type="radio" name="join" id="j1" value="参加します">参加します</label><label><input type="radio" name="join" id="j2" value="検討中">検討中</label><label><input type="radio" name="join" id="j3" value="今回は不参加">今回は不参加</label></div></fieldset>
@@ -436,6 +436,7 @@ document.querySelectorAll("[name=help]").forEach(x=>x.onchange=()=>{$("helpBox")
 const seats=()=>{for(let n=2;n<6;n++)$("w"+n).hidden=n>(parseInt($("eN").value)||1);$("otherBox").hidden=$("eN").value!=="6人以上"};$("eN").onchange=seats;
 $("form").onsubmit=async e=>{e.preventDefault();const join=document.querySelector("[name=join]:checked")?.value;
   if(!$("eName").value.trim()){say("お名前を入れてください。",1);return $("eName").focus()}
+  if(!$("eCo").value.trim()){say("会社名・役職を入れてください。",1);return $("eCo").focus()}
   $("eMail").value=$("eMail").value.normalize("NFKC").replace(/\s/g,"");
   if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test($("eMail").value)){say("メールアドレスを確認してください。",1);return $("eMail").focus()}
   if(!join){say("参加するかどうかを選んでください。",1);return $("j1").focus()}

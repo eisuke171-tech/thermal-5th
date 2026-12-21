@@ -158,6 +158,8 @@ textarea{min-height:110px;resize:vertical}
 .opts input,.chk input{accent-color:var(--ember);width:19px;height:19px;flex:none}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.8}.chk input{margin-top:5px}
 .msg{font-weight:500}.msg.err{color:var(--bad)}
+#done{outline:0;border:2px solid var(--ember);padding:34px 32px;background:var(--deep);border-radius:2px}#done .ok{font-size:26px;font-weight:500;letter-spacing:.06em;color:var(--ember);margin-bottom:10px}#done .facts{margin:22px 0}#done .facts>div{padding:12px 0}
+.btn2{font:inherit;font-size:15px;letter-spacing:.08em;background:none;border:1px solid var(--edge);color:var(--ink);padding:11px 22px;border-radius:999px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:48px 0 64px;color:var(--sub);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
 footer img{height:52px;width:auto}
@@ -352,6 +354,13 @@ footer img{height:52px;width:auto}
     <p class="small">日程によって、2月12日以降のキャンセルには<a href="#cancel">キャンセル料</a>がかかります。ご確認のうえ、お申し込みください。</p>
     <div><button class="cta" type="submit">申し込む</button></div>
   </form>
+  <div id="done" hidden tabindex="-1">
+    <p class="ok">お申し込みが完了しました！</p>
+    <p class="lead">ありがとうございます！ 下の内容で承りました。お会いできるのを楽しみにしています。</p>
+    <dl class="facts" id="doneList"></dl>
+    <p class="small">ご入力のメールアドレスに、確認のメールをお送りしています。数分たっても届かないときは、迷惑メールのフォルダをご確認ください。それでも見つからないときは、お手数ですが ofuro037@gmail.com までご連絡ください。</p>
+    <p style="margin-top:26px"><button class="btn2" type="button" id="again">別の方の分も申し込む</button></p>
+  </div>
 </div></section>
 
 <footer><div class="in"><img class="logo-w" src="logo-white.png" alt="Thermal Climb Studio Fuji"><img class="logo-c" src="logo-color.png" alt="Thermal Climb Studio Fuji"><p>主催 おふろ株式会社（サーマルクライムスタジオ富士）</p></div></footer>
@@ -410,7 +419,8 @@ document.querySelectorAll("[name=help]").forEach(x=>x.onchange=()=>{$("helpBox")
 const seats=()=>{for(let n=2;n<6;n++)$("w"+n).hidden=n>(parseInt($("eN").value)||1);$("otherBox").hidden=$("eN").value!=="6人以上"};$("eN").onchange=seats;
 $("form").onsubmit=async e=>{e.preventDefault();const join=document.querySelector("[name=join]:checked")?.value;
   if(!$("eName").value.trim()){say("お名前を入れてください。",1);return $("eName").focus()}
-  if(!/^\S+@\S+\.\S+$/.test($("eMail").value.trim())){say("メールアドレスを確認してください。",1);return $("eMail").focus()}
+  $("eMail").value=$("eMail").value.normalize("NFKC").replace(/\s/g,"");
+  if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test($("eMail").value)){say("メールアドレスを確認してください。",1);return $("eMail").focus()}
   if(!join){say("参加するかどうかを選んでください。",1);return $("j1").focus()}
   const days=[...document.querySelectorAll("[name=days]:checked")].map(x=>x.value);
   if(join==="参加します"&&!days.length){say("参加される日程を選んでください。",1);return $("dParty").focus()}
@@ -420,9 +430,19 @@ $("form").onsubmit=async e=>{e.preventDefault();const join=document.querySelecto
   const v={name:$("eName").value,company:$("eCo").value,email:$("eMail").value,join,count:$("eN").value,other:$("eN").value==="6人以上"?$("eOther").value.normalize("NFKC"):"",...Object.fromEntries([2,3,4,5].map(n=>["w"+n,$("w"+n).hidden?"":$("eW"+n).value])),food:$("eFood").value,by:$("eBy").value,memo:$("eMemo").value,help:document.querySelector("[name=help]:checked")?.value||"",helpNote:$("h3").checked?"":$("eHelp").value,show:$("eShow").checked?"紹介してもよい":"紹介しない"},b=new URLSearchParams();
   for(const[k,x]of Object.entries(v))if(FORM.fields[k]&&x.trim())b.append(FORM.fields[k],x.trim());
   if(join!=="今回は不参加")for(const x of days)b.append(FORM.fields.days,x);
-  const btn=e.target.querySelector("button");btn.disabled=true;
-  try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b});e.target.reset();$("helpBox").hidden=true;seats();$("dParty").checked=true;say("送信しました。確認のメールをお送りします。届かないときは、迷惑メールのフォルダもご確認ください。")}
-  catch{say("送信できませんでした。通信を確認して、もう一度お試しください。",1)}finally{btn.disabled=false}};
+  const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="送信しています…";
+  try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b});
+    const rows=[["お名前",v.name],["メールアドレス",v.email],["ご参加",join],["日程",join==="今回は不参加"?"":[...document.querySelectorAll("[name=days]:checked")].map(x=>x.closest("label").textContent.trim()).join("\n")],["人数",join==="今回は不参加"?"":(v.other?v.other+"人":v.count)]].filter(r=>r[1]);
+    $("doneList").replaceChildren(...rows.map(([k,x])=>{const d=el("div"),dd=el("dd");x.split("\n").forEach((t,i)=>{if(i)dd.append(el("br"));dd.append(t)});d.append(el("dt","",k),dd);return d}));
+    $("form").hidden=true;$("done").hidden=false;$("eMsg").hidden=true;try{localStorage.removeItem(KEEP)}catch{}
+    $("done").scrollIntoView({block:"center"});$("done").focus({preventScroll:true})}
+  catch{say("送信できませんでした。入力した内容は残っています。通信を確認して、もう一度「申し込む」を押してください。",1)}finally{btn.disabled=false;btn.textContent="申し込む"}};
+$("again").onclick=()=>{$("form").reset();$("helpBox").hidden=true;seats();$("dParty").checked=true;$("done").hidden=true;$("form").hidden=false;$("eName").focus()};
+// 入力の途中でページを閉じたり読み込み直したりしても消えないように、この端末に控えておく（送信できたら消す）
+const KEEP="thermal5th-entry",fields=()=>[...$("form").querySelectorAll("input,select,textarea")].filter(x=>x.id||x.name);
+const keep=()=>{try{localStorage.setItem(KEEP,JSON.stringify(fields().map(x=>[x.id||x.name+":"+x.value,/checkbox|radio/.test(x.type)?x.checked:x.value])))}catch{}};
+$("form").addEventListener("input",keep);$("form").addEventListener("change",keep);
+try{const m=new Map(JSON.parse(localStorage.getItem(KEEP)||"[]"));for(const x of fields()){const k=x.id||x.name+":"+x.value;if(!m.has(k))continue;if(/checkbox|radio/.test(x.type))x.checked=!!m.get(k);else x.value=m.get(k)}seats();$("helpBox").hidden=!($("h1").checked||$("h2").checked)}catch{}
 </script>
 </body>
 </html>
